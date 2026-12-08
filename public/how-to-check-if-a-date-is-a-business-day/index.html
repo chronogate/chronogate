@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to check if a date is a business day</title>
+<meta name="description" content="Call ChronoGate's API with a date and country code to see if that day is a business day, after skipping weekends and public holidays.">
+<link rel="canonical" href="https://chronogate-self.vercel.app/how-to-check-if-a-date-is-a-business-day">
+<link rel="alternate" type="text/plain" href="/llms.txt">
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#111}code,pre{background:#f3f3f3;border-radius:6px}pre{padding:12px;overflow:auto}code{padding:1px 4px}h1{margin-bottom:16px}footer{margin-top:48px;color:#666;font-size:14px}</style></head><body>
+<h1>How to check if a date is a business day</h1>
+<p>Call ChronoGate's business-day API with a <code>YYYY-MM-DD</code> date and a two-letter country code. The JSON field <code>business_day</code> is <code>true</code> only when that date is not a Saturday or Sunday and is not a public holiday for that country. Holidays come from <a href="https://date.nager.at/">Nager.Date</a> (100+ countries). If the holiday source is unavailable, weekend checks still run. No API key is needed on the free tier. Country defaults to <code>US</code> if you omit it.</p>
+<pre>curl "https://chronogate-self.vercel.app/v1/business-day?date=2026-11-26&amp;country=US"</pre>
+<p>That request returns:</p>
+<pre>{
+  "date": "2026-11-26",
+  "country": "US",
+  "business_day": false,
+  "weekend": false,
+  "weekday": "Thursday",
+  "holiday": true,
+  "holiday_name": "Thanksgiving Day",
+  "holiday_source": "nager",
+  "holiday_error": null
+}</pre>
+<p>Thursday, 26 November 2026 is a weekday, but it is Thanksgiving Day in the US, so <code>business_day</code> is <code>false</code>. The same endpoint reports <code>weekend</code>, the weekday name, and the holiday name when one applies.</p>
+<p>Free: 200 calls a day, or $5 for 20,000 calls. Start on the <a href="/">ChronoGate home page</a>.</p>
+<footer>© 2026 ChronoGate · <a href="/">Home</a> · <a href="/terms.html">Terms</a> · <a href="/llms.txt">llms.txt</a></footer>
+</body></html>
