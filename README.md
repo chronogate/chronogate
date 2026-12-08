@@ -7,6 +7,7 @@ Timezone and business-day truth for scheduling agents. LLMs guess at "now", DST 
 
 - **Remote MCP:** `https://chronogate-self.vercel.app/mcp` (Streamable HTTP, JSON-RPC, protocol 2025-06-18, stateless)
 - **Docs for agents:** [https://chronogate-self.vercel.app/llms.txt](https://chronogate-self.vercel.app/llms.txt)
+- **Guide:** [How to check if a date is a business day](https://chronogate-self.vercel.app/how-to-check-if-a-date-is-a-business-day)
 - **Free tier:** 200 calls/day per IP, no API key. Over the limit returns HTTP 402 (with buy link); resets 00:00 UTC. Paid tier coming.
 
 ## MCP tools
